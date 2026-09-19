@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Coming Soon</title>
+  <meta name="description" content="Something extraordinary is in the works. Coming soon.">
+
+  <!-- Google Fonts Preconnect & Load -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Interactive Ambient Glow Follower -->
+  <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+
+  <!-- Subtle Atmospheric Backdrop Gradients -->
+  <div class="backdrop-mesh" aria-hidden="true">
+    <div class="mesh-orb orb-primary"></div>
+    <div class="mesh-orb orb-secondary"></div>
+  </div>
+
+  <!-- Minimal Editorial Accents -->
+  <div class="editorial-frame" aria-hidden="true">
+    <span class="corner-mark top-left">+</span>
+    <span class="corner-mark top-right">+</span>
+    <span class="corner-mark bottom-left">+</span>
+    <span class="corner-mark bottom-right">+</span>
+  </div>
+
+  <!-- Main Hero Stage -->
+  <main class="hero-stage" id="heroStage">
+    <div class="hero-card" id="heroCard">
+      <!-- Supporting Visual Identity: Logo -->
+      <div class="logo-wrapper" id="logoWrapper">
+        <img 
+          src="logo.png" 
+          alt="Brand Logo" 
+          class="brand-logo"
+          id="brandLogo"
+          loading="eager"
+          decoding="async"
+        >
+        <div class="logo-aura" aria-hidden="true"></div>
+      </div>
+
+      <!-- Dominant Focal Headline -->
+      <div class="headline-wrapper">
+        <h1 class="dominant-headline" id="mainHeadline" data-text="COMING SOON">
+          <span class="headline-text">COMING SOON</span>
+        </h1>
+        <div class="headline-glow" aria-hidden="true">COMING SOON</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
