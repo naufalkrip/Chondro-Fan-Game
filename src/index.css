@@ -4,61 +4,142 @@
 
 @layer base {
   body {
-    @apply bg-[#0a0a0f] text-white selection:bg-[#e6193c] selection:text-white overflow-x-hidden;
+    @apply bg-[#1a2e1d] text-slate-800 font-sans selection:bg-[#dc2626] selection:text-white overflow-x-hidden min-h-screen antialiased;
   }
 }
 
-/* Custom Glassmorphism & UI Utilities */
-.glass-panel {
-  background: rgba(18, 18, 28, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* 3D Cartoon Adventure Game UI Components */
+
+/* 3D Embossed Game Button Base */
+.btn-game-3d {
+  position: relative;
+  transition: all 0.1s ease;
+  transform: translateY(0);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.glass-panel-glow {
-  background: rgba(26, 26, 43, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(230, 25, 60, 0.3);
-  box-shadow: 0 0 25px rgba(230, 25, 60, 0.15);
+.btn-game-3d:active {
+  transform: translateY(3px);
 }
 
-.glow-red {
-  box-shadow: 0 0 20px rgba(230, 25, 60, 0.5);
+/* Gold Game Button */
+.btn-game-gold {
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 30%, #eab308 70%, #ca8a04 100%);
+  border: 2px solid #854d0e;
+  border-bottom: 5px solid #713f12;
+  color: #78350f;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25), inset 0 2px 2px rgba(255, 255, 255, 0.5);
 }
 
-.glow-gold {
-  box-shadow: 0 0 20px rgba(255, 184, 0, 0.5);
+.btn-game-gold:active {
+  border-bottom-width: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-.text-gradient-red {
-  background: linear-gradient(135deg, #ffffff 0%, #ff2a4b 50%, #e6193c 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Red / Ribbon Game Button */
+.btn-game-red {
+  background: linear-gradient(180deg, #f87171 0%, #ef4444 30%, #dc2626 70%, #b91c1c 100%);
+  border: 2px solid #7f1d1d;
+  border-bottom: 5px solid #450a0a;
+  color: #ffffff;
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25), inset 0 2px 2px rgba(255, 255, 255, 0.4);
 }
 
-.text-gradient-gold {
-  background: linear-gradient(135deg, #fff3b0 0%, #ffb800 50%, #f97316 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.btn-game-red:active {
+  border-bottom-width: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-/* Custom Scrollbar */
+/* Green Game Button */
+.btn-game-green {
+  background: linear-gradient(180deg, #86efac 0%, #4ade80 30%, #22c55e 70%, #16a34a 100%);
+  border: 2px solid #14532d;
+  border-bottom: 5px solid #052e16;
+  color: #ffffff;
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25), inset 0 2px 2px rgba(255, 255, 255, 0.4);
+}
+
+.btn-game-green:active {
+  border-bottom-width: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Blue Game Button */
+.btn-game-blue {
+  background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 30%, #0284c7 70%, #0369a1 100%);
+  border: 2px solid #0c4a6e;
+  border-bottom: 5px solid #082f49;
+  color: #ffffff;
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25), inset 0 2px 2px rgba(255, 255, 255, 0.4);
+}
+
+.btn-game-blue:active {
+  border-bottom-width: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Parchment Board Styling */
+.parchment-panel {
+  background: linear-gradient(180deg, #fffcf0 0%, #fef5dc 50%, #fbebc4 100%);
+  border: 3px solid #d97706;
+  border-radius: 1.5rem;
+  box-shadow: 
+    0 10px 25px -5px rgba(0, 0, 0, 0.3),
+    0 0 0 4px #fbbf24,
+    inset 0 2px 4px rgba(255, 255, 255, 0.8),
+    inset 0 -3px 6px rgba(180, 83, 9, 0.2);
+}
+
+.parchment-inner {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
+  border-radius: 1rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Red Game Ribbon Header Banner */
+.game-ribbon {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 40%, #b91c1c 100%);
+  border: 2px solid #fef08a;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* 3D Level Disc Node */
+.level-disc {
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+.level-disc:hover:not(:disabled) {
+  transform: translateY(-4px) scale(1.08);
+}
+
+.level-disc:active:not(:disabled) {
+  transform: translateY(2px) scale(0.96);
+}
+
+/* Custom Scrollbar for Adventure Panels */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0f;
+  background: rgba(251, 235, 196, 0.5);
+  border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a2a40;
-  border-radius: 4px;
+  background: #d97706;
+  border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #e6193c;
+  background: #b45309;
 }

@@ -1,6 +1,19 @@
 import React from 'react';
-import { LayoutDashboard, Music, User, LayoutGrid, Trophy, Settings, LogOut, ExternalLink } from 'lucide-react';
-import { authService } from '../../services/authService';
+import {
+  LayoutDashboard,
+  BookOpen,
+  Map,
+  HelpCircle,
+  Users,
+  Music,
+  Grid3X3,
+  Gift,
+  UserCheck,
+  Trophy,
+  Settings,
+  LogOut,
+  ExternalLink,
+} from 'lucide-react';
 
 interface AdminSidebarProps {
   currentTab: string;
@@ -11,45 +24,58 @@ interface AdminSidebarProps {
 export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   currentTab,
   onTabChange,
-  onLogout
+  onLogout,
 }) => {
   const menuItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
-    { id: 'songs', label: 'Tebak Lagu', icon: <Music size={18} /> },
-    { id: 'players', label: 'Tebak Pemain', icon: <User size={18} /> },
-    { id: 'formations', label: 'Tebak Formasi', icon: <LayoutGrid size={18} /> },
-    { id: 'leaderboard', label: 'Leaderboard', icon: <Trophy size={18} /> },
-    { id: 'settings', label: 'Settings', icon: <Settings size={18} /> },
+    { id: 'dashboard', label: '1. Dashboard', icon: <LayoutDashboard size={17} /> },
+    { id: 'chapters', label: '2. Manajemen Chapter', icon: <BookOpen size={17} /> },
+    { id: 'levels', label: '3. Manajemen Level', icon: <Map size={17} /> },
+    { id: 'questions', label: '4. Bank Soal', icon: <HelpCircle size={17} /> },
+    { id: 'members', label: '5. Manajemen Anggota', icon: <Users size={17} /> },
+    { id: 'songs', label: '6. Manajemen Lagu', icon: <Music size={17} /> },
+    { id: 'formations', label: '7. Manajemen Formasi', icon: <Grid3X3 size={17} /> },
+    { id: 'rewards', label: '8. Manajemen Reward', icon: <Gift size={17} /> },
+    { id: 'players', label: '9. Manajemen Pemain', icon: <UserCheck size={17} /> },
+    { id: 'leaderboard', label: '10. Leaderboard', icon: <Trophy size={17} /> },
+    { id: 'settings', label: '11. Pengaturan Game', icon: <Settings size={17} /> },
   ];
 
   return (
-    <aside className="w-64 bg-chondro-card border-r border-white/10 flex flex-col justify-between h-screen sticky top-0 z-30 p-4">
-      <div className="space-y-6">
+    <aside className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between h-screen sticky top-0 z-30 p-4 shrink-0 text-white select-none">
+      <div className="space-y-4 flex-1 flex flex-col min-h-0">
         {/* Brand Header */}
-        <div className="flex items-center gap-3 px-2 py-3 border-b border-white/10">
-          <img src="/logo.png" alt="MB Chondro Logo" className="w-9 h-9 object-contain drop-shadow" />
+        <div className="flex items-center gap-2.5 px-2 py-2 border-b border-slate-800">
+          <div className="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center font-black text-white text-sm shadow">
+            MB
+          </div>
           <div>
-            <h2 className="text-sm font-black text-white leading-tight">CHONDRO FAN GAME</h2>
-            <span className="text-[10px] font-bold text-chondro-red tracking-wider uppercase">ADMIN PANEL</span>
+            <h2 className="text-xs font-black tracking-wide text-white uppercase">
+              Chondro Adventure
+            </h2>
+            <span className="text-[10px] font-bold text-red-400 tracking-wider uppercase block">
+              Admin Dashboard
+            </span>
           </div>
         </div>
 
-        {/* Navigation Items */}
-        <nav className="space-y-1.5">
-          {menuItems.map((item) => {
+        {/* Navigation Items (Scrollable if needed) */}
+        <nav className="space-y-1 overflow-y-auto flex-1 pr-1 custom-scrollbar">
+          {menuItems.map(item => {
             const isActive = currentTab === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => onTabChange(item.id)}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-extrabold transition-all duration-200 ${
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all text-left ${
                   isActive
-                    ? 'bg-gradient-to-r from-chondro-red-dark to-chondro-red text-white shadow-lg shadow-chondro-red/30'
-                    : 'text-slate-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-red-600 text-white shadow-md font-extrabold'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
                 }`}
               >
-                {item.icon}
-                <span>{item.label}</span>
+                <span className={isActive ? 'text-white' : 'text-slate-400'}>
+                  {item.icon}
+                </span>
+                <span className="truncate">{item.label}</span>
               </button>
             );
           })}
@@ -57,26 +83,27 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       </div>
 
       {/* Footer Controls */}
-      <div className="pt-4 border-t border-white/10 space-y-2">
+      <div className="pt-3 border-t border-slate-800 space-y-1.5 shrink-0">
         <a
-          href="/"
+          href="/chapters"
           target="_blank"
-          rel="noreferrer"
-          className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-chondro-surface hover:bg-white/10 text-xs font-bold text-slate-300 transition-colors"
+          rel="noopener noreferrer"
+          className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800/60 transition-colors"
         >
-          <span>Ke Website Publik</span>
-          <ExternalLink size={14} />
+          <span className="flex items-center gap-2">
+            <ExternalLink size={15} /> Buka Game
+          </span>
+          <span className="text-[10px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400">
+            Player UI
+          </span>
         </a>
 
         <button
-          onClick={() => {
-            authService.logout();
-            onLogout();
-          }}
-          className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl bg-red-950/40 hover:bg-red-900/60 text-red-300 text-xs font-bold transition-colors"
+          onClick={onLogout}
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-red-400 hover:bg-red-950/30 transition-colors"
         >
-          <LogOut size={16} />
-          <span>Logout Admin</span>
+          <LogOut size={15} />
+          <span>Keluar Admin</span>
         </button>
       </div>
     </aside>

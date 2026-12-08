@@ -23,10 +23,24 @@ export default {
             light: "#ffd666",
             dark: "#c28b00"
           }
+        },
+        adventure: {
+          sky: "#38bdf8",
+          grass: "#4ade80",
+          gold: "#f59e0b",
+          goldDark: "#b45309",
+          goldLight: "#fde68a",
+          parchment: "#fff9ea",
+          parchmentDark: "#f7e7c4",
+          borderGold: "#d97706",
+          ribbonRed: "#dc2626",
+          ribbonRedDark: "#991b1b",
+          woodDark: "#5c3317",
         }
       },
       fontFamily: {
-        sans: ['Poppins', 'Inter', 'sans-serif'],
+        sans: ['Nunito', 'Poppins', 'sans-serif'],
+        display: ['Poppins', 'Nunito', 'sans-serif'],
       },
       animation: {
         'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
