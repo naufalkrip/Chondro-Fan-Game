@@ -1,106 +1,155 @@
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
-// Player Auth & Main
-import { SplashScreen } from '../pages/auth/SplashScreen';
-import { LoginPage } from '../pages/auth/LoginPage';
-import { RegisterPage } from '../pages/auth/RegisterPage';
-import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage';
+import { LoadingScreenPage } from '../pages/runner/LoadingScreenPage';
+import {
+  PlayerForgotPasswordPage,
+  PlayerLoginPage,
+  PlayerRegisterPage,
+} from '../pages/runner/AuthPages';
+import { HomeMenuPage } from '../pages/runner/HomeMenuPage';
+import { CharacterSelectionPage } from '../pages/runner/CharacterSelectionPage';
+import { PlayRunnerPage } from '../pages/runner/PlayRunnerPage';
+import { ChondroSnapPage } from '../pages/snap/ChondroSnapPage';
+import { AchievementsRunnerPage } from '../pages/runner/AchievementsRunnerPage';
+import { LeaderboardRunnerPage } from '../pages/runner/LeaderboardRunnerPage';
+import { SettingsRunnerPage } from '../pages/runner/SettingsRunnerPage';
+import { ProfileRunnerPage } from '../pages/runner/ProfileRunnerPage';
 
-// Chapter & Level Map
-import { ChapterSelectionPage } from '../pages/chapter/ChapterSelectionPage';
-import { ChapterMapPage } from '../pages/chapter/ChapterMapPage';
-import { LevelDetailPage } from '../pages/chapter/LevelDetailPage';
+import { AdminShell } from '../admin/components/AdminShell';
+import { AdminLoginGuardPage } from '../admin/pages/AdminLoginGuardPage';
+import { useRunnerStore } from '../hooks/useRunnerStore';
+import { runnerService } from '../services/runnerService';
 
-// Gameplay
-import { GameplayPage } from '../pages/gameplay/GameplayPage';
-
-// Player Features
-import { ProfilePage } from '../pages/player/ProfilePage';
-import { LeaderboardPage } from '../pages/player/LeaderboardPage';
-import { AchievementsPage } from '../pages/player/AchievementsPage';
-import { DailyRewardPage } from '../pages/player/DailyRewardPage';
-import { SettingsPage } from '../pages/player/SettingsPage';
-import { NotificationsPage } from '../pages/player/NotificationsPage';
-import { AboutPage } from '../pages/player/AboutPage';
-
-// Admin
-import { AdminLayout } from '../components/layout/AdminLayout';
-import { AdminLoginPage } from '../pages/admin/AdminLoginPage';
-import { adventureService } from '../services/adventureService';
-
-// Admin Guard component
-const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [authed, setAuthed] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    setAuthed(adventureService.isAdminLoggedIn());
-  }, []);
-
-  if (authed === null) return null;
+const ProtectedAdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const authed = runnerService.isAdminAuthenticated();
   return authed ? <>{children}</> : <Navigate to="/admin/login" replace />;
 };
 
+const ProtectedPlayerRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isAuthenticated } = useRunnerStore();
+  return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />;
+};
+
 export const AppRouter: React.FC = () => {
-  useEffect(() => {
-    adventureService.init();
-  }, []);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const { isAuthenticated } = useRunnerStore();
 
   return (
     <BrowserRouter>
       <Routes>
-        {/* Splash & Entry */}
-        <Route path="/" element={<SplashScreen />} />
-        <Route path="/home" element={<Navigate to="/chapters" replace />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-
-        {/* Chapters & Levels */}
-        <Route path="/chapters" element={<ChapterSelectionPage />} />
-        <Route path="/map/:chapterId" element={<ChapterMapPage />} />
-        <Route path="/level/:levelId" element={<LevelDetailPage />} />
-
-        {/* Gameplay */}
-        <Route path="/gameplay/:levelId" element={<GameplayPage />} />
-
-        {/* Player Profile & Features */}
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/leaderboard" element={<LeaderboardPage />} />
-        <Route path="/achievements" element={<AchievementsPage />} />
-        <Route path="/daily-reward" element={<DailyRewardPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/notifications" element={<NotificationsPage />} />
-        <Route path="/about" element={<AboutPage />} />
-
-        {/* Admin Panel */}
+        {/* Main Entry: LoadingScreen -> Login (if not authenticated) -> HomeMenu */}
         <Route
-          path="/admin/login"
+          path="/"
           element={
-            <AdminLoginPage
-              onLoginSuccess={() => {
-                adventureService.adminLogin('chondro2026');
-                window.location.href = '/admin';
-              }}
-              onBackToGame={() => {
-                window.location.href = '/chapters';
-              }}
-            />
+            !isLoaded ? (
+              <LoadingScreenPage onComplete={() => setIsLoaded(true)} />
+            ) : isAuthenticated ? (
+              <HomeMenuPage />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+        <Route path="/loading" element={<LoadingScreenPage onComplete={() => setIsLoaded(true)} />} />
+        <Route
+          path="/home"
+          element={
+            !isLoaded ? (
+              <Navigate to="/" replace />
+            ) : isAuthenticated ? (
+              <HomeMenuPage />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        {/* Player Auth Routes */}
+        <Route path="/login" element={<PlayerLoginPage />} />
+        <Route path="/register" element={<PlayerRegisterPage />} />
+        <Route path="/forgot-password" element={<PlayerForgotPasswordPage />} />
+
+        {/* Protected Player Game Routes */}
+        <Route
+          path="/play"
+          element={
+            <ProtectedPlayerRoute>
+              <PlayRunnerPage />
+            </ProtectedPlayerRoute>
           }
         />
         <Route
+          path="/play/:stageId"
+          element={
+            <ProtectedPlayerRoute>
+              <PlayRunnerPage />
+            </ProtectedPlayerRoute>
+          }
+        />
+        <Route
+          path="/snap"
+          element={
+            <ProtectedPlayerRoute>
+              <ChondroSnapPage />
+            </ProtectedPlayerRoute>
+          }
+        />
+        <Route
+          path="/characters"
+          element={
+            <ProtectedPlayerRoute>
+              <CharacterSelectionPage />
+            </ProtectedPlayerRoute>
+          }
+        />
+        <Route
+          path="/achievements"
+          element={
+            <ProtectedPlayerRoute>
+              <AchievementsRunnerPage />
+            </ProtectedPlayerRoute>
+          }
+        />
+        <Route
+          path="/leaderboard"
+          element={
+            <ProtectedPlayerRoute>
+              <LeaderboardRunnerPage />
+            </ProtectedPlayerRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedPlayerRoute>
+              <SettingsRunnerPage />
+            </ProtectedPlayerRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedPlayerRoute>
+              <ProfileRunnerPage />
+            </ProtectedPlayerRoute>
+          }
+        />
+
+        {/* Protected Admin CMS Routes (15 Modules — keeps full SaaS responsive layout) */}
+        <Route path="/admin/login" element={<AdminLoginGuardPage />} />
+        <Route
           path="/admin/*"
           element={
-            <AdminRoute>
-              <AdminLayout />
-            </AdminRoute>
+            <ProtectedAdminRoute>
+              <AdminShell />
+            </ProtectedAdminRoute>
           }
         />
 
         {/* Fallback */}
-        <Route path="*" element={<Navigate to="/chapters" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
 };
-
